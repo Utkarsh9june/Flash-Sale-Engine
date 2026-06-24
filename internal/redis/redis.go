@@ -23,6 +23,6 @@ func InitRedis() error {
 		return fmt.Errorf("Failed to connect with redis: %s", err)
 	}
 
-	fmt.Println("✅Redis connected successfully")
+	fmt.Println("Redis connected successfully")
 	return nil
 }

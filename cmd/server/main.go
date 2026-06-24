@@ -1,12 +1,13 @@
 package main
 
 import (
+	"Flash-Sale-Engine/internal/kafka"
+	"Flash-Sale-Engine/internal/limiter"
+	"Flash-Sale-Engine/internal/redis"
 	"encoding/json"
 	"fmt"
 	"log"
 	"net/http"
-	"Flash-Sale-Engine/internal/redis"
-	"Flash-Sale-Engine/internal/kafka"
 )
 
 type PurchaseRequest struct {
@@ -15,6 +16,9 @@ type PurchaseRequest struct {
 }
 
 func main() {
+
+	limiter.Init(1)
+
 	err := redis.InitRedis()
 	if err != nil {
 		log.Fatalf("Critical Error: %s", err)
@@ -43,6 +47,13 @@ func main() {
 }
 
 func handlePurchase(w http.ResponseWriter, r *http.Request) {
+	if err := limiter.Acquire(); err != nil{
+		http.Error(w, "Server Overload! Too many requests.", http.StatusTooManyRequests)
+		return
+	}
+
+	defer limiter.Release()
+
 	var req PurchaseRequest
 
 	err := json.NewDecoder(r.Body).Decode(&req)

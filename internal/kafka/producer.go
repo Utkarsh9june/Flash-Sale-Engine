@@ -24,7 +24,7 @@ func InitKafka() {
 		Balancer: &kafka.LeastBytes{},
 		AllowAutoTopicCreation: true,  
 	}
-	fmt.Println("✅Kafka Producer Initialized")
+	fmt.Println("Kafka Producer Initialized")
 }
 
 func PublishOrderEvent(ctx context.Context, userID, itemID string) error {

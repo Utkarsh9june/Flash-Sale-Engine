@@ -14,3 +14,12 @@ services:
     environment:
       # Auto-create topics so we don't have to do it manually for local testing
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: flashsale
+    ports:
+      - "5432:5432"
